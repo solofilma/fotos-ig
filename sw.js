@@ -1,4 +1,4 @@
-const C='app-v1',F=['./','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable.png'];
+const C='app-v2',F=['./','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable.png'];
 addEventListener('install',e=>{skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F)))});
 addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('app-')&&k!==C)await caches.delete(k);await clients.claim()})()));
 addEventListener('fetch',e=>{
